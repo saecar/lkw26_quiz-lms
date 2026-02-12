@@ -23,12 +23,29 @@ class LoginController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->route('login')->with('success', 'Login successful!');
+
+            $role = Auth::user()->role;
+
+            if ($role === 'superadmin') {
+                return redirect()->intended('/admin/dashbord');
+            } elseif ($role === 'guru') {
+                return redirect()->intended('/dashbord');
+            } else {
+                return redirect()->intended('/');
+            }
         }
 
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
         ])->onlyInput('email'); 
+    }
+
+    public function logout(Request $request) {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login');
+
     }
 
 }

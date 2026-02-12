@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.quiz')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -13,14 +13,14 @@
                 </svg>
             </a>
             <div>
-                <h1 class="text-4xl font-bold text-gray-800">{{ $quiz->title }}</h1>
+                <h1 class="text-4xl font-bold text-gray-800">{{ $quiz->id }}</h1>
                 <p class="text-gray-600 mt-2">Kelola soal-soal untuk quiz ini</p>
             </div>
         </div>
         
         <!-- Action Buttons -->
         <div class="flex gap-3">
-            <a href="{{ route('questions.create', $quiz) }}" 
+            <a href="{{ route('question.create', $quiz) }}" 
                class="bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
                 <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
@@ -72,7 +72,7 @@
                             </svg>
                             <div>
                                 <p class="text-xs text-gray-500">Total Soal</p>
-                                <p class="font-bold text-gray-800">{{ $quiz->questions->count() }} Soal</p>
+                                {{-- <p class="font-bold text-gray-800">{{ $quiz->questions->count() }} Soal</p> --}}
                             </div>
                         </div>
 
@@ -81,12 +81,12 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                             </svg>
                             <div>
-                                <p class="text-xs text-gray-500">Siswa yang Mengerjakan</p>
+                                {{-- <p class="text-xs text-gray-500">Siswa yang Mengerjakan</p>
                                 <p class="font-bold text-gray-800">
                                     {{ \App\Models\Answer::whereIn('question_id', $quiz->questions->pluck('id'))
                                         ->distinct('user_id')
                                         ->count('user_id') }} Siswa
-                                </p>
+                                </p> --}}
                             </div>
                         </div>
                     </div>
@@ -118,7 +118,7 @@
                     </a>
                     <form action="{{ route('quiz.destroy', $quiz) }}" 
                           method="POST" 
-                          onsubmit="return confirm('⚠️ PERHATIAN!\n\nYakin ingin menghapus quiz ini?\n\nSemua soal ({{ $quiz->questions->count() }} soal) dan jawaban siswa akan ikut terhapus!')">
+                          {{-- onsubmit="return confirm('⚠️ PERHATIAN!\n\nYakin ingin menghapus quiz ini?\n\nSemua soal ({{ $quiz->questions->count() }} soal) dan jawaban siswa akan ikut terhapus!')"> --}}
                         @csrf
                         @method('DELETE')
                         <button type="submit" 
@@ -143,7 +143,7 @@
                         <h2 class="text-xl font-bold text-gray-800">
                             Daftar Soal 
                             <span class="ml-2 px-3 py-1 bg-purple-100 text-purple-800 text-sm font-bold rounded-full">
-                                {{ $quiz->questions->count() }} Soal
+                                {{-- {{ $quiz->questions->count() }} Soal --}}
                             </span>
                         </h2>
                     </div>
@@ -151,6 +151,7 @@
 
                 <!-- Content -->
                 <div class="p-6">
+                {{-- @dd($quiz->questions) --}}
                     @if($quiz->questions->count() > 0)
                         <div class="space-y-4">
                             @foreach($quiz->questions as $index => $question)
@@ -170,14 +171,14 @@
 
                                     <!-- Action Buttons -->
                                     <div class="flex gap-2 ml-4">
-                                        <a href="{{ route('questions.edit', $question) }}" 
+                                        <a href="/dashbord/{{ $quiz->id }}/questions/{{ $question->id }}/edit" 
                                            class="bg-yellow-500 hover:bg-yellow-600 text-white text-xs font-bold py-2 px-4 rounded-lg transition duration-200 transform hover:scale-105">
                                             <svg class="inline h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                             </svg>
                                             Edit
                                         </a>
-                                        <form action="{{ route('questions.destroy', $question) }}" 
+                                        <form action="/dashbord/{{ $quiz->id }}/questions/{{ $question->id }}" 
                                               method="POST" 
                                               onsubmit="return confirm('⚠️ Yakin ingin menghapus soal ini?\n\nSemua jawaban siswa untuk soal ini akan ikut terhapus!')">
                                             @csrf
@@ -210,7 +211,7 @@
                                         <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                         </svg>
-                                        {{ $question->answers->count() }} Jawaban
+                                        {{-- {{ $question->answers->count() }} Jawaban --}}
                                     </div>
                                 </div>
                             </div>
@@ -224,7 +225,7 @@
                             </svg>
                             <h3 class="text-xl font-semibold text-gray-700 mb-2">Belum Ada Soal</h3>
                             <p class="text-gray-500 mb-6">Mulai dengan menambahkan soal essay pertama untuk quiz ini</p>
-                            <a href="{{ route('questions.create', $quiz) }}" 
+                            <a href="{{ route('question.create', $quiz) }}" 
                                class="inline-flex items-center bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
                                 <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
@@ -237,7 +238,7 @@
             </div>
 
             <!-- Info Box -->
-            @if($quiz->questions->count() > 0)
+            {{-- @if($quiz->questions->count() > 0)
             <div class="mt-6 bg-blue-50 border-l-4 border-blue-500 p-4 rounded-lg">
                 <div class="flex items-start">
                     <svg class="h-5 w-5 text-blue-500 mr-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -253,7 +254,7 @@
                     </div>
                 </div>
             </div>
-            @endif
+            @endif --}}
         </div>
     </div>
 

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.quiz')
 
 @section('content')
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -6,7 +6,7 @@
     <!-- Header -->
     <div class="mb-8">
         <div class="flex items-center mb-4">
-            <a href="{{ route('quiz.show', $quizzes) }}" 
+            <a href="{{ route('quiz.show', $quiz) }}" 
                class="mr-4 bg-gray-100 hover:bg-gray-200 p-2 rounded-lg transition duration-200">
                 <svg class="h-6 w-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -33,10 +33,9 @@
         </div>
 
         <!-- Form -->
-        <form action="{{ route('quiz.update', $quizzes) }}" method="POST" class="p-8">
+        <form action="{{ route('quiz.update', $quiz) }}" method="POST" class="p-8">
             @csrf
             @method('PUT')
-
             <!-- Error Summary -->
             @if($errors->any())
                 <div class="mb-6 bg-red-50 border-l-4 border-red-500 p-4 rounded-lg">
@@ -112,7 +111,7 @@
 
             <!-- Buttons -->
             <div class="flex items-center justify-between pt-6 border-t border-gray-200">
-                <a href="{{ route('quiz.show', $quizzes) }}" 
+                <a href="{{ route('quiz.show', $quiz) }}" 
                    class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-200 transform hover:scale-105">
                     <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />

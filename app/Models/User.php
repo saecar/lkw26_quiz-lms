@@ -46,4 +46,13 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Di Model User.php
+    public function quizzes() {
+    return $this->hasMany(quizzes::class); // Untuk Guru melihat kuis buatannya
+    }
+
+    public function answer(){
+        return $this->hasMany(answer::class);
+    }
 }

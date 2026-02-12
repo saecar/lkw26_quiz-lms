@@ -1,221 +1,311 @@
-@extends('layouts.app')
+@extends('layouts.question')
 
-@section('content')
+@section('question-content')
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="custom-breadcrumb">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{{ route('quiz.dashboard') }}"><i class="fas fa-clipboard-list"></i> Daftar Quiz</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('quiz.show', $quiz) }}">{{ Str::limit($quiz->title, 30) }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('question.index', $quiz) }}">Daftar Soal</a></li>
+        <li class="breadcrumb-item active">Edit Soal</li>
+    </ol>
+</nav>
 
-<style>
-    /* Custom styles untuk form edit soal */
-    .question-form-container {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    }
-    
-    .form-card {
-        transition: all 0.3s ease;
-    }
-    
-    .form-card:hover {
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    }
-    
-    textarea.question-input {
-        font-family: 'Poppins', sans-serif;
-        line-height: 1.8;
-    }
-</style>
-
-<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Breadcrumb / Back Button -->
-    <div class="mb-6">
-        <a href="{{ route('quiz.show', $question->quiz) }}" 
-           class="inline-flex items-center text-gray-600 hover:text-gray-800 font-semibold transition duration-200">
-            <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Kembali ke Quiz: {{ $question->quiz->title }}
-        </a>
-    </div>
-
-    <!-- Header -->
-    <div class="question-form-container rounded-2xl shadow-2xl p-8 mb-8 text-white">
-        <div class="flex items-center mb-4">
-            <div class="bg-white bg-opacity-20 backdrop-filter backdrop-blur-lg p-4 rounded-xl mr-4">
-                <svg class="h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                </svg>
+<!-- Page Header -->
+<div class="question-card">
+    <div class="question-card-header">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-edit fa-2x me-3"></i>
+                <div>
+                    <h4 class="mb-1">Edit Soal Essay</h4>
+                    <p class="mb-0 opacity-75" style="font-size: 0.9rem;">
+                        <i class="fas fa-clipboard-list"></i> {{ $quiz->title }}
+                    </p>
+                </div>
             </div>
             <div>
-                <h1 class="text-4xl font-bold mb-2">Edit Soal Essay</h1>
-                <p class="text-white text-opacity-90">Perbarui pertanyaan untuk quiz: <span class="font-bold">{{ $question->quiz->title }}</span></p>
-            </div>
-        </div>
-
-        <!-- Question Info -->
-        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-white bg-opacity-20 backdrop-filter backdrop-blur-lg rounded-lg p-4">
-                <div class="flex items-center">
-                    <svg class="h-8 w-8 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
-                    </svg>
-                    <div>
-                        <p class="text-sm opacity-80">Question ID</p>
-                        <p class="text-2xl font-bold">#{{ $question->id }}</p>
-                    </div>
-                </div>
-            </div>
-            <div class="bg-white bg-opacity-20 backdrop-filter backdrop-blur-lg rounded-lg p-4">
-                <div class="flex items-center">
-                    <svg class="h-8 w-8 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <div>
-                        <p class="text-sm opacity-80">Dibuat</p>
-                        <p class="text-lg font-bold">{{ $question->created_at->diffForHumans() }}</p>
-                    </div>
-                </div>
-            </div>
-            <div class="bg-white bg-opacity-20 backdrop-filter backdrop-blur-lg rounded-lg p-4">
-                <div class="flex items-center">
-                    <svg class="h-8 w-8 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    <div>
-                        <p class="text-sm opacity-80">Jawaban Masuk</p>
-                        <p class="text-2xl font-bold">{{ $question->answers->count() }}</p>
-                    </div>
-                </div>
+                <span class="custom-badge bg-warning">
+                    <i class="fas fa-pen"></i> Mode Edit
+                </span>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Main Form -->
-    <div class="bg-white rounded-2xl shadow-xl overflow-hidden form-card">
-        
-        <!-- Form Header -->
-        <div class="bg-gradient-to-r from-yellow-500 to-orange-600 px-8 py-6">
-            <h2 class="text-2xl font-bold text-white flex items-center">
-                <svg class="h-7 w-7 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                </svg>
-                Formulir Edit Soal
-            </h2>
-            <p class="text-yellow-100 text-sm mt-1">Update pertanyaan untuk meningkatkan kualitas quiz</p>
+<!-- Alert Warning -->
+<div class="alert alert-warning border-0 shadow-sm" style="border-radius: 12px;">
+    <div class="d-flex align-items-start">
+        <i class="fas fa-exclamation-triangle fa-2x me-3 mt-1"></i>
+        <div>
+            <h6 class="alert-heading mb-2">
+                <i class="fas fa-info-circle"></i> Perhatian!
+            </h6>
+            <p class="mb-0" style="font-size: 0.9rem;">
+                Mengubah pertanyaan soal tidak akan mempengaruhi jawaban yang sudah ada. 
+                Siswa yang sudah menjawab akan tetap memiliki jawaban mereka tersimpan.
+            </p>
         </div>
+    </div>
+</div>
 
-        <!-- Form Body -->
-        <form action="{{ route('questions.update', $question) }}" method="POST" class="p-8">
+<!-- Current Question Info -->
+{{-- @if($question->answers->count() > 0)
+<div class="alert alert-info border-0 shadow-sm" style="border-radius: 12px;">
+    <div class="d-flex align-items-center">
+        <i class="fas fa-users fa-2x me-3"></i>
+        <div>
+            <strong>{{ $question->answers->count() }} siswa</strong> sudah menjawab soal ini
+            <small class="d-block text-muted mt-1">
+                <i class="fas fa-clock"></i> Terakhir dijawab: {{ $question->answers->sortByDesc('created_at')->first()->created_at->diffForHumans() }}
+            </small>
+        </div>
+    </div>
+</div>
+@endif --}}
+
+<!-- Form Card -->
+<div class="question-card">
+    <div class="card-body p-4">
+        <form action="{{ route('question.update', [$quiz, $question]) }}" method="POST" id="questionForm">
             @csrf
             @method('PUT')
 
-            <!-- Error Summary -->
-            @if($errors->any())
-                <div class="mb-6 bg-red-50 border-l-4 border-red-500 p-5 rounded-lg shadow-sm">
-                    <div class="flex items-start">
-                        <svg class="h-6 w-6 text-red-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
-                        </svg>
-                        <div>
-                            <p class="font-bold text-red-800 mb-2">❌ Terdapat kesalahan pada form:</p>
-                            <ul class="list-disc list-inside text-red-700 text-sm space-y-1">
-                                @foreach($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            @endif
-
-            <!-- Teks Soal -->
-            <div class="mb-8">
-                <label for="question_text" class="block text-lg font-bold text-gray-800 mb-3">
-                    <svg class="inline h-6 w-6 mr-2 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                    </svg>
-                    Teks Soal Essay <span class="text-red-500">*</span>
+            <!-- Original Question (Before Edit) -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">
+                    <i class="fas fa-history text-secondary"></i> Pertanyaan Sebelumnya
                 </label>
-                
-                <textarea name="question_text" 
-                          id="question_text" 
-                          rows="12"
-                          required
-                          autofocus
-                          class="question-input w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:ring-4 focus:ring-yellow-200 focus:border-yellow-500 transition duration-200 @error('question_text') border-red-500 @enderror text-gray-800 shadow-sm">{{ old('question_text', $question->question_text) }}</textarea>
+                <div class="p-3 bg-light border-2 border-start border-secondary" style="border-radius: 12px;">
+                    <p class="mb-0 text-muted">{{ $question->question_text }}</p>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- New Question Text -->
+            <div class="mb-4">
+                <label for="question_text" class="form-label fw-bold">
+                    <i class="fas fa-question-circle text-primary"></i> 
+                    Pertanyaan Baru <span class="text-danger">*</span>
+                </label>
+                <textarea 
+                    class="form-control form-control-lg @error('question_text') is-invalid @enderror" 
+                    id="question_text" 
+                    name="question_text" 
+                    rows="8" 
+                    placeholder="Masukkan pertanyaan essay yang sudah diperbaiki..."
+                    style="border-radius: 12px; border: 2px solid #e9ecef; font-size: 1rem;"
+                    required>{{ old('question_text', $question->question_text) }}</textarea>
                 
                 @error('question_text')
-                    <p class="mt-3 text-sm text-red-600 flex items-center bg-red-50 p-2 rounded">
-                        <svg class="h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
-                        </svg>
-                        {{ $message }}
-                    </p>
-                @enderror
-            </div>
-
-            <!-- Character Counter -->
-            <div class="mb-8 flex justify-between items-center text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
-                <span>Panjang karakter:</span>
-                <span id="charCount" class="font-bold text-blue-600">{{ strlen($question->question_text) }}</span>
-            </div>
-
-            <!-- Warning Box -->
-            <div class="mb-8 bg-yellow-50 border-l-4 border-yellow-500 p-5 rounded-lg">
-                <div class="flex items-start">
-                    <svg class="h-6 w-6 text-yellow-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
-                    </svg>
-                    <div class="text-sm text-yellow-800">
-                        <p class="font-bold mb-1">⚠️ Perhatian Penting!</p>
-                        <ul class="list-disc list-inside space-y-1">
-                            <li>Sudah ada <strong>{{ $question->answers->count() }} jawaban</strong> dari siswa untuk soal ini</li>
-                            <li>Mengubah soal <strong>TIDAK akan mempengaruhi</strong> jawaban yang sudah masuk</li>
-                            <li>Siswa yang belum mengerjakan akan melihat soal yang sudah diupdate</li>
-                            <li>Pastikan perubahan tidak mengubah makna soal secara drastis</li>
-                        </ul>
+                    <div class="invalid-feedback">
+                        <i class="fas fa-exclamation-circle"></i> {{ $message }}
                     </div>
+                @enderror
+
+                <div class="form-text mt-2">
+                    <i class="fas fa-keyboard"></i> 
+                    <span id="charCount">{{ strlen(old('question_text', $question->question_text)) }}</span> karakter | 
+                    Min. 10 karakter untuk pertanyaan yang jelas
                 </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">
+                    <i class="fas fa-eye text-success"></i> Preview Pertanyaan Baru
+                </label>
+                <div class="question-text" id="questionPreview">
+                    {{ old('question_text', $question->question_text) }}
+                </div>
+            </div>
+
+            <!-- Change Detection -->
+            <div id="changeIndicator" class="alert alert-success border-0 shadow-sm d-none" style="border-radius: 12px;">
+                <i class="fas fa-check-circle"></i> Pertanyaan telah diubah dan siap disimpan
             </div>
 
             <!-- Action Buttons -->
-            <div class="flex items-center justify-between pt-6 border-t-2 border-gray-100">
-                <a href="{{ route('quiz.show', $question->quiz) }}" 
-                   class="inline-flex items-center bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition duration-200 transform hover:scale-105">
-                    <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                    Batal
-                </a>
-                <button type="submit" 
-                        class="inline-flex items-center bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white font-bold py-3 px-8 rounded-xl shadow-xl transition duration-200 transform hover:scale-105">
-                    <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                    Update Soal
-                </button>
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                <div>
+                    <a href="{{ route('question.index', $quiz) }}" class="btn btn-outline-secondary nav-button">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </a>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-warning nav-button" onclick="resetForm()">
+                        <i class="fas fa-undo"></i> Reset
+                    </button>
+                    <button type="submit" class="btn btn-primary nav-button" id="submitBtn">
+                        <i class="fas fa-save"></i> Update Soal
+                    </button>
+                </div>
             </div>
         </form>
     </div>
-
 </div>
 
-<script>
-    // Character counter
-    const textarea = document.getElementById('question_text');
-    const charCount = document.getElementById('charCount');
-    
-    textarea.addEventListener('input', function() {
-        charCount.textContent = this.value.length;
-        
-        if (this.value.length < 50) {
-            charCount.classList.remove('text-blue-600', 'text-green-600');
-            charCount.classList.add('text-orange-600');
-        } else if (this.value.length >= 50 && this.value.length < 200) {
-            charCount.classList.remove('text-orange-600', 'text-green-600');
-            charCount.classList.add('text-blue-600');
-        } else {
-            charCount.classList.remove('text-orange-600', 'text-blue-600');
-            charCount.classList.add('text-green-600');
-        }
-    });
-</script>
+<!-- History Card -->
+<div class="question-card">
+    <div class="card-body">
+        <h6 class="mb-3">
+            <i class="fas fa-history text-primary"></i> Informasi Soal
+        </h6>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-2">
+                    <small class="text-muted">Dibuat:</small><br>
+                    <strong>{{ $question->created_at->format('d M Y, H:i') }}</strong>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-2">
+                    <small class="text-muted">Total Jawaban:</small><br>
+                    {{-- <strong>{{ $question->answers->count() }} siswa</strong> --}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
+@push('scripts')
+<script>
+// Store original question
+const originalQuestion = @json($question->question_text);
+
+// Character Counter
+const questionText = document.getElementById('question_text');
+const charCount = document.getElementById('charCount');
+const questionPreview = document.getElementById('questionPreview');
+const submitBtn = document.getElementById('submitBtn');
+const changeIndicator = document.getElementById('changeIndicator');
+
+questionText.addEventListener('input', function() {
+    const length = this.value.length;
+    charCount.textContent = length;
+    
+    // Update preview
+    if (length > 0) {
+        questionPreview.textContent = this.value;
+    } else {
+        questionPreview.innerHTML = '<em class="text-muted">Preview pertanyaan akan muncul di sini...</em>';
+    }
+    
+    // Validation
+    if (length < 10) {
+        charCount.parentElement.classList.add('text-danger');
+        charCount.parentElement.classList.remove('text-success');
+        submitBtn.disabled = true;
+    } else {
+        charCount.parentElement.classList.remove('text-danger');
+        charCount.parentElement.classList.add('text-success');
+        submitBtn.disabled = false;
+    }
+    
+    // Check if changed
+    if (this.value.trim() !== originalQuestion.trim()) {
+        changeIndicator.classList.remove('d-none');
+    } else {
+        changeIndicator.classList.add('d-none');
+    }
+});
+
+// Form Reset
+function resetForm() {
+    if (confirm('Reset ke pertanyaan awal?')) {
+        questionText.value = originalQuestion;
+        questionText.dispatchEvent(new Event('input'));
+        changeIndicator.classList.add('d-none');
+    }
+}
+
+// Form Validation
+document.getElementById('questionForm').addEventListener('submit', function(e) {
+    const text = questionText.value.trim();
+    
+    if (text.length < 10) {
+        e.preventDefault();
+        alert('Pertanyaan minimal 10 karakter!');
+        questionText.focus();
+        return false;
+    }
+    
+    // Check if actually changed
+    if (text === originalQuestion.trim()) {
+        e.preventDefault();
+        if (!confirm('Pertanyaan tidak ada perubahan. Yakin ingin menyimpan?')) {
+            return false;
+        }
+    }
+    
+    // Confirm submission
+    if (!confirm('Yakin ingin menyimpan perubahan soal ini?')) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Disable button to prevent double submit
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+});
+
+// Trigger initial input event to set character count
+questionText.dispatchEvent(new Event('input'));
+
+// Auto-focus on load
+window.addEventListener('load', function() {
+    questionText.focus();
+    // Set cursor to end of text
+    questionText.setSelectionRange(questionText.value.length, questionText.value.length);
+});
+
+// Warn before leaving if there are unsaved changes
+window.addEventListener('beforeunload', function(e) {
+    if (questionText.value.trim() !== originalQuestion.trim()) {
+        e.preventDefault();
+        e.returnValue = '';
+    }
+});
+</script>
+@endpush
+
+@push('styles')
+<style>
+/* Custom Form Styles */
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+.form-control-lg {
+    font-size: 1rem;
+    padding: 1rem;
+}
+
+.nav-button {
+    min-width: 120px;
+}
+
+/* Animation for preview and change indicator */
+#questionPreview, #changeIndicator {
+    transition: all 0.3s ease;
+}
+
+/* Disable state */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Highlight changes */
+.form-control:invalid {
+    border-color: #dc3545;
+}
+
+.form-control:valid {
+    border-color: #28a745;
+}
+</style>
+@endpush
 @endsection

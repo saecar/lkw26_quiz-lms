@@ -39,7 +39,8 @@ class GuruController extends Controller
 
     public function edit($id)
     {
-        return view('quiz.edit', compact('id'));
+        $quiz = quizzes::find($id);
+        return view('quiz.edit', compact( 'quiz', 'id'));
     }
 
     public function updatequizzes(Request $request, $id)
@@ -49,7 +50,7 @@ class GuruController extends Controller
             'description' => 'nullable|string',
         ]);
 
-        quizzes::update([
+        quizzes::find($id)->update([
             'title' => $request->title,
             'description' => $request->description,
         ]);
@@ -62,16 +63,22 @@ class GuruController extends Controller
     {
         $quizzes = quizzes::findOrFail($id);
         $quizzes->delete();
+
+        return redirect()->back();
     }
 
     public function show($id)
     {
-        return view('quiz.show', compact('id'));
+        $quiz = quizzes::find($id);
+        return view('quiz.show', compact('id', 'quiz'));
     }  
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------
 
     public function createquestions($quizId)
     {
-        return view('question.create', compact('quizId'));
+        $quiz = quizzes::find($quizId);
+        return view('question.create', compact('quiz'));
     }
 
     public function storequestions(Request $request, $quizId)
@@ -84,21 +91,60 @@ class GuruController extends Controller
             'quiz_id' => $quizId,
             'question_text' => $request->question_text,
         ]);
+
+        return redirect()->back()->with('success', 'soal berhasil di buat');
     }
 
-    public function editquestions($quizId, $questionId)
+    public function editquestions($id)
     {
-        return view('question.edit', compact('quizId', 'questionId'));
+        $quiz = quizzes::find($id);
+        $question = questions::find($id);
+        return view('question.edit', compact('id','quiz', 'question'));
     }
 
-    public function updatequestions(Request $request, $quizId, $questionId)
+    public function updatequestions(Request $request, $quizId, $id)
     {
-        // Logic to update a specific question for a specific quiz
+        $validated = $request->validate([
+            'question_text' => 'required|string'
+        ]);
+
+        questions::find($id)->update([
+            'quiz_id' => $quizId,
+            'question_text' => $request->question_text,
+        ]);
+
+        return redirect()->back()->with('success', 'quiz berhasil di edit');
     }
 
     public function destroyquestions($quizId, $questionId)
     {
-        // Logic to delete a specific question for a specific quiz
+        $quiz = questions::findOrFail($questionId);
+        $quiz->delete();
+
+        return redirect()->back()->with('success', 'quiz berhasil di hapus');
     }
+
+    public function showquestions($id)
+    {
+        $quiz = quizzes::find($id);
+        return view('question.show', compact('id', 'quiz'));
+    }
+
+    public function listquestions($quizId)
+    {
+        $questions = questions::where('quiz_id', $quizId)->get();
+        return view('question.index', compact('quizId', 'questions'));
+    }
+
+    public function indexquestions($id){
+        $quiz = quizzes::find($id);
+        $questions = questions::where('quiz_id', $id)->get();
+        return view('question.index', compact('quiz', 'questions'));
+    }
+
+    // public function showquestions(){
+    //     $quiz = quizzes::find($id)->first();
+    //     ret
+    // }
 
 }

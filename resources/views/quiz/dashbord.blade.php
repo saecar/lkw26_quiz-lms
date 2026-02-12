@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.quiz')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,7 +37,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-purple-100 text-sm font-semibold">Total Quiz</p>
-                    <p class="text-4xl font-bold mt-2">{{ $quizzes->count() }}</p>
+                    {{-- <p class="text-4xl font-bold mt-2">{{ $quizzes->count() }}</p> --}}
                 </div>
                 <svg class="h-14 w-14 text-purple-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -50,7 +50,8 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-blue-100 text-sm font-semibold">Total Soal</p>
-                    <p class="text-4xl font-bold mt-2">{{ $quizzes->sum(fn($q) => $q->questions->count()) }}</p>
+                    {{-- @dd($quizzes) --}}
+                    {{-- <p class="text-4xl font-bold mt-2">{{ $quizzes->sum(fn($q) => $q->questions->count()) ?? ''}}</p> --}}
                 </div>
                 <svg class="h-14 w-14 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -64,9 +65,9 @@
                 <div>
                     <p class="text-green-100 text-sm font-semibold">Siswa Aktif</p>
                     <p class="text-4xl font-bold mt-2">
-                        {{ \App\Models\Answer::whereIn('question_id', 
+                        {{-- {{ \App\Models\answer::whereIn('question_id', 
                             $quizzes->flatMap(fn($q) => $q->questions->pluck('id'))
-                        )->distinct('user_id')->count('user_id') }}
+                        )->distinct('user_id')->count('user_id') }} --}}
                     </p>
                 </div>
                 <svg class="h-14 w-14 text-green-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,7 +111,7 @@
                                 <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <span class="font-semibold">{{ $quiz->questions->count() }}</span> Soal
+                                {{-- <span class="font-semibold">{{ $quiz->questions->count() }}</span> Soal --}}
                             </div>
                             <div class="flex items-center">
                                 <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -133,7 +134,7 @@
                                 </svg>
                                 Detail
                             </a>
-                            <a href="{{ route('quiz.edit', $quiz) }}" 
+                            <a href="{{ route('quiz.edit', $quiz->id) }}" 
                                class="bg-yellow-500 hover:bg-yellow-600 text-white text-center text-xs font-bold py-2 px-3 rounded-lg transition duration-200">
                                 <svg class="inline h-4 w-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
